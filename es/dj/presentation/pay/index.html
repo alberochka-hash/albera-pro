@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pago — presentación del álbum de Albera</title>
+<meta name="description" content="Pago — presentación del álbum de Albera">
+<meta property="og:title" content="Pago — presentación del álbum de Albera">
+<meta property="og:description" content="Pago — presentación del álbum de Albera">
+<meta property="og:image" content="https://albera.pro/assets/img/portrait.png">
+<link rel="canonical" href="https://albera.pro/es/dj/presentation/pay/"><meta name="robots" content="noindex">
+<link rel="alternate" hreflang="ru" href="https://albera.pro/dj/presentation/pay/"><link rel="alternate" hreflang="es" href="https://albera.pro/es/dj/presentation/pay/"><link rel="alternate" hreflang="en" href="https://albera.pro/en/dj/presentation/pay/">
+<link rel="icon" href="../../../../assets/img/circle.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Prata&family=Tenor+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../../../es/"><img src="../../../../assets/img/circle.svg" alt="">Albera</a>
+  <nav class="nav" id="nav">
+    <a href="../../../../es/consultations/">Consultas</a>
+    <a href="../../../../es/about/">Sobre mí</a>
+    <a href="../../../../es/dj/" aria-current="page">DJ</a>
+    <a href="../../../../es/contacts/">Contacto</a>
+    <a class="btn" href="../../../../es/contacts/">Reservar</a>
+  </nav>
+  <div class="lang"><a href="../../../../dj/presentation/pay/" hreflang="ru">RU</a><a href="../../../../es/dj/presentation/pay/" hreflang="es" aria-current=true>ES</a><a href="../../../../en/dj/presentation/pay/" hreflang="en">EN</a></div>
+  <button class="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></header>
+<main>
+<section class="band dj-hero"><div class="wrap">
+  <span class="label">Paso 2 de 2 · Pago</span><h1>¡Gracias por tu reserva!</h1>
+  <p class="lead" style="margin-top:22px">Solo falta el pago. Elegí el medio que te quede cómodo, transferí el monto y tocá «Ya pagué»: el bot te va a pedir la captura de la transferencia.</p>
+  <ul class="facts">
+    <li><b id="bid">—</b><span>Número de reserva</span></li>
+    <li><b id="bg">1</b><span>Personas</span></li>
+    <li><b>20 de diciembre 2026</b><span>Chaijaná · 15:00–21:00</span></li>
+  </ul>
+</div></section>
+<section class="band"><div class="wrap">
+  <span class="label">A pagar</span>
+  <div class="grid g3" style="margin-top:18px"><div class="card accent pay" data-amount="55" data-cur="USDT">
+    <h3>Bybit</h3>
+    <p class="sum"><span class="total">55</span> USDT</p>
+    <p class="req"><small>Bybit UID</small><code>145800505</code>
+    <button class="btn ghost copy" type="button" data-copy="145800505">Copiar</button></p>
+  </div><div class="card accent pay" data-amount="90000" data-cur="ARS">
+    <h3>Mercado Pago</h3>
+    <p class="sum"><span class="total">90 000</span> ARS</p>
+    <p class="req"><small>Alias</small><code>alberochka</code>
+    <button class="btn ghost copy" type="button" data-copy="alberochka">Copiar</button></p>
+  </div><div class="card accent pay" data-amount="4600" data-cur="RUB">
+    <h3>SBP (rublos)</h3>
+    <p class="sum"><span class="total">4 600</span> RUB</p>
+    <p class="req"><small>Teléfono</small><code>89146014786</code>
+    <button class="btn ghost copy" type="button" data-copy="89146014786">Copiar</button></p>
+  </div></div>
+  <div class="paid">
+    <a class="btn" id="paid" href="https://t.me/alberassist" target="_blank" rel="noopener">Ya pagué</a>
+    <p>Se abre el bot de Telegram @alberassist. Mandale la captura de la transferencia. Reviso el pago y el bot confirma tu lugar.</p>
+  </div>
+  <p style="color:var(--soft)">¿Algún problema con el pago? Escribime por Telegram. <a href="https://t.me/alberochka">Telegram</a> · <a href="../../../../es/dj/presentation/">Volver al evento</a></p>
+</div></section>
+<script>
+{const C={"bot": "alberassist", "copied": "Copiado", "copy": "Copiar"},q=new URLSearchParams(location.search),id=(q.get('id')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,40),g=Math.max(1,Math.min(20,parseInt(q.get('g'))||1));
+if(id){document.getElementById('bid').textContent=id;document.getElementById('paid').href='https://t.me/'+C.bot+'?start='+id}
+document.getElementById('bg').textContent=g;
+document.querySelectorAll('.pay').forEach(c=>{c.querySelector('.total').textContent=(+c.dataset.amount*g).toLocaleString('ru-RU')});
+document.querySelectorAll('.copy').forEach(x=>x.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(x.dataset.copy);x.textContent=C.copied;setTimeout(()=>x.textContent=C.copy,1600)}catch(e){}}));}
+</script>
+</main>
+<footer><div class="wrap">
+  <div><a class="brand" href="../../../../es/"><img src="../../../../assets/img/circle.svg" alt="">Albera</a><p style="margin-top:12px">Consultas psicológicas para mujeres. Online y presencial.</p></div>
+  <div><b>Secciones</b><ul>
+    <li><a href="../../../../es/consultations/">Consultas</a></li><li><a href="../../../../es/about/">Sobre mí</a></li>
+    <li><a href="../../../../es/dj/">DJ</a></li><li><a href="../../../../es/contacts/">Contacto</a></li></ul></div>
+  <div><b>Contacto</b><ul><li><a href="https://t.me/alberochka">Telegram</a></li></ul></div>
+  <div class="small">© 2026 Albera Rogova · Psicóloga certificada · <a href="../../../../es/privacy/">Política de privacidad</a></div>
+</div></footer>
+<script>
+{const b=document.querySelector('.burger'),n=document.getElementById('nav');
+b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});}
+</script>
+</body>
+</html>

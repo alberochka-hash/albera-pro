@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оплата участия — презентация альбома Albera</title>
+<meta name="description" content="Оплата участия — презентация альбома Albera">
+<meta property="og:title" content="Оплата участия — презентация альбома Albera">
+<meta property="og:description" content="Оплата участия — презентация альбома Albera">
+<meta property="og:image" content="https://albera.pro/assets/img/portrait.png">
+<link rel="canonical" href="https://albera.pro/dj/presentation/pay/"><meta name="robots" content="noindex">
+<link rel="alternate" hreflang="ru" href="https://albera.pro/dj/presentation/pay/"><link rel="alternate" hreflang="es" href="https://albera.pro/es/dj/presentation/pay/"><link rel="alternate" hreflang="en" href="https://albera.pro/en/dj/presentation/pay/">
+<link rel="icon" href="../../../assets/img/circle.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Prata&family=Tenor+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../../"><img src="../../../assets/img/circle.svg" alt="">Albera</a>
+  <nav class="nav" id="nav">
+    <a href="../../../consultations/">Консультации</a>
+    <a href="../../../about/">Обо мне</a>
+    <a href="../../../dj/" aria-current="page">DJ</a>
+    <a href="../../../contacts/">Контакты</a>
+    <a class="btn" href="../../../contacts/">Записаться</a>
+  </nav>
+  <div class="lang"><a href="../../../dj/presentation/pay/" hreflang="ru" aria-current=true>RU</a><a href="../../../es/dj/presentation/pay/" hreflang="es">ES</a><a href="../../../en/dj/presentation/pay/" hreflang="en">EN</a></div>
+  <button class="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></header>
+<main>
+<section class="band dj-hero"><div class="wrap">
+  <span class="label">Шаг 2 из 2 · Оплата</span><h1>Спасибо за заявку!</h1>
+  <p class="lead" style="margin-top:22px">Осталось оплатить участие. Выберите удобный способ, переведите сумму и нажмите «Я оплатил(а)»: бот попросит прислать скриншот перевода.</p>
+  <ul class="facts">
+    <li><b id="bid">—</b><span>Номер заявки</span></li>
+    <li><b id="bg">1</b><span>Гостей</span></li>
+    <li><b>20 декабря 2026</b><span>Chaijaná · 15:00–21:00</span></li>
+  </ul>
+</div></section>
+<section class="band"><div class="wrap">
+  <span class="label">К оплате</span>
+  <div class="grid g3" style="margin-top:18px"><div class="card accent pay" data-amount="55" data-cur="USDT">
+    <h3>Bybit</h3>
+    <p class="sum"><span class="total">55</span> USDT</p>
+    <p class="req"><small>Bybit UID</small><code>145800505</code>
+    <button class="btn ghost copy" type="button" data-copy="145800505">Скопировать</button></p>
+  </div><div class="card accent pay" data-amount="90000" data-cur="ARS">
+    <h3>Mercado Pago</h3>
+    <p class="sum"><span class="total">90 000</span> ARS</p>
+    <p class="req"><small>Алиас</small><code>alberochka</code>
+    <button class="btn ghost copy" type="button" data-copy="alberochka">Скопировать</button></p>
+  </div><div class="card accent pay" data-amount="4600" data-cur="RUB">
+    <h3>СБП, рубли</h3>
+    <p class="sum"><span class="total">4 600</span> RUB</p>
+    <p class="req"><small>Номер телефона</small><code>89146014786</code>
+    <button class="btn ghost copy" type="button" data-copy="89146014786">Скопировать</button></p>
+  </div></div>
+  <div class="paid">
+    <a class="btn" id="paid" href="https://t.me/alberassist" target="_blank" rel="noopener">Я оплатил(а)</a>
+    <p>Откроется Telegram-бот @alberassist. Пришлите ему скриншот перевода. Я проверю оплату и бот подтвердит ваше место.</p>
+  </div>
+  <p style="color:var(--soft)">Возникли сложности с оплатой? Напишите мне в Telegram. <a href="https://t.me/alberochka">Telegram</a> · <a href="../../../dj/presentation/">Вернуться к событию</a></p>
+</div></section>
+<script>
+{const C={"bot": "alberassist", "copied": "Скопировано", "copy": "Скопировать"},q=new URLSearchParams(location.search),id=(q.get('id')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,40),g=Math.max(1,Math.min(20,parseInt(q.get('g'))||1));
+if(id){document.getElementById('bid').textContent=id;document.getElementById('paid').href='https://t.me/'+C.bot+'?start='+id}
+document.getElementById('bg').textContent=g;
+document.querySelectorAll('.pay').forEach(c=>{c.querySelector('.total').textContent=(+c.dataset.amount*g).toLocaleString('ru-RU')});
+document.querySelectorAll('.copy').forEach(x=>x.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(x.dataset.copy);x.textContent=C.copied;setTimeout(()=>x.textContent=C.copy,1600)}catch(e){}}));}
+</script>
+</main>
+<footer><div class="wrap">
+  <div><a class="brand" href="../../../"><img src="../../../assets/img/circle.svg" alt="">Albera</a><p style="margin-top:12px">Психологические консультации для женщин. Онлайн и очно.</p></div>
+  <div><b>Разделы</b><ul>
+    <li><a href="../../../consultations/">Консультации</a></li><li><a href="../../../about/">Обо мне</a></li>
+    <li><a href="../../../dj/">DJ</a></li><li><a href="../../../contacts/">Контакты</a></li></ul></div>
+  <div><b>Связаться</b><ul><li><a href="https://t.me/alberochka">Telegram</a></li></ul></div>
+  <div class="small">© 2026 Альбера Рогова · Сертифицированный психолог · <a href="../../../privacy/">Политика конфиденциальности</a></div>
+</div></footer>
+<script>
+{const b=document.querySelector('.burger'),n=document.getElementById('nav');
+b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});}
+</script>
+</body>
+</html>
