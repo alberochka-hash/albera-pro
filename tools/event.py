@@ -13,6 +13,7 @@ EVENT = {
     "map_query": "Chaijaná, Bonpland 1965, Buenos Aires",
     # Адрес Google Apps Script (веб-приложение), куда уходят заявки. См. tools/booking/README.md
     "booking_endpoint": "",
+    "video": "HDsSoafAA2Q",               # YouTube-видео с прошлого вечера (id из ссылки youtu.be/...)
     "bot": "alberassist",                 # Telegram-бот, куда ведёт кнопка «Я оплатил(а)»
     "price_usd": 55,
     "max_guests": 6,                      # сколько мест можно забронировать в одной заявке
@@ -43,6 +44,8 @@ E = {
     ("Фуршет", "Блюда ресторана Chaijaná уже включены в стоимость билета."),
     ("Мастер-класс по голосу", "Александра Стройцева покажет, как раскрыть свой природный голос. Даже если вы никогда не пели."),
   ],
+  "video_label": "Как это было", "video_h2": "Прошлый вечер",
+  "video_p": "Чтобы почувствовать атмосферу, посмотрите, как мы провели прошлую встречу.",
   "guest_label": "Мастер-класс", "guest_h2": "Александра Стройцева",
   "guest_p": "Одна из самых известных вокальных блогеров, педагог по вокалу с опытом больше 20 лет и автор методики «Интуитивное пение». Её подход помогает услышать и освободить свой настоящий голос, без зажимов и страха звучать «не так». На мастер-классе вы попробуете это сами.",
   "venue_label": "Место", "venue_h2": "Ресторан Chaijaná",
@@ -89,6 +92,8 @@ E = {
     ("Catering", "Los platos de Chaijaná ya están incluidos en la entrada."),
     ("Taller de voz", "Alexandra Stroytseva te muestra cómo liberar tu voz natural, aunque nunca hayas cantado."),
   ],
+  "video_label": "Cómo fue", "video_h2": "La noche anterior",
+  "video_p": "Para sentir el ambiente, mirá cómo fue nuestro encuentro anterior.",
   "guest_label": "Taller", "guest_h2": "Alexandra Stroytseva",
   "guest_p": "Una de las blogueras vocales más conocidas en ruso, profesora de canto con más de 20 años de experiencia y creadora del método «Canto intuitivo». Su enfoque ayuda a escuchar y liberar tu verdadera voz, sin tensiones ni miedo a «sonar mal». En el taller lo vas a probar en primera persona.",
   "venue_label": "Lugar", "venue_h2": "Restaurante Chaijaná",
@@ -134,6 +139,8 @@ E = {
     ("Buffet", "Dishes from Chaijaná are included in the ticket."),
     ("Voice workshop", "Alexandra Stroytseva shows how to open up your natural voice, even if you've never sung."),
   ],
+  "video_label": "How it was", "video_h2": "Our last evening",
+  "video_p": "To get a feel for the atmosphere, watch how our previous evening went.",
   "guest_label": "Workshop", "guest_h2": "Alexandra Stroytseva",
   "guest_p": "One of the best-known Russian-speaking vocal bloggers, a voice teacher with over 20 years of experience and creator of the Intuitive Singing method. Her approach helps you hear and free your real voice, without tension or the fear of sounding “wrong”. At the workshop you'll try it yourself.",
   "venue_label": "Venue", "venue_h2": "Chaijaná restaurant",

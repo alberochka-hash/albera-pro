@@ -266,6 +266,13 @@ def event_page(l):
     <li><b>{txt(EVENT['venue'])}</b><span>{txt(EVENT['address'])}</span></li>
     <li><b>{EVENT['price_usd']} USD</b><span>{txt(e['inc'][2][0])} · {txt(e['inc'][3][0])}</span></li>
   </ul>"""
+    video = ""
+    if EVENT.get("video"):
+        vid = html.escape(EVENT["video"])
+        video = f"""<section class="band cream"><div class="wrap">
+  <span class="label">{txt(e['video_label'])}</span><h2>{txt(e['video_h2'])}</h2><p class="lead">{txt(e['video_p'])}</p>
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{vid}" title="{html.escape(e['video_h2'])}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+</div></section>"""
     cfg = json.dumps({"ep": EVENT["booking_endpoint"], "lang": l, "err": e["f_error"], "sending": e["f_sending"]}, ensure_ascii=False)
     body = f"""<section class="band dj-hero ev-hero"><div class="wrap">
   <span class="label">{txt(e['label'])}</span><h1>{txt(e['h1'])}</h1>
@@ -277,6 +284,7 @@ def event_page(l):
   <span class="label">{txt(e['inc_label'])}</span><h2>{txt(e['inc_h2'])}</h2>
   <div class="grid g4" style="margin-top:28px">{inc}</div>
 </div></section>
+{video}
 <section class="band mist"><div class="wrap prose">
   <span class="label">{txt(e['guest_label'])}</span><h2>{txt(e['guest_h2'])}</h2>
   <p class="lead">{txt(e['guest_p'])}</p>
