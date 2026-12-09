@@ -79,7 +79,7 @@
   </form>
 </dialog>
 <script>
-{const C={"ep": "", "lang": "es", "err": "No se pudo enviar la solicitud. Revisá tu conexión e intentá de nuevo, o escribime por Telegram.", "sending": "Enviando…"},dlg=document.getElementById('book'),f=document.getElementById('bookform'),m=f.querySelector('.form-msg'),b=f.querySelector('button[type=submit]');
+{const C={"ep": "https://script.google.com/macros/s/AKfycbwA0dZeDyISH4a_gM9qWNRUFz0ZETY90EYMMiuBVDOgKNmEcaij7c8rgryx5hPyfj4/exec", "lang": "es", "err": "No se pudo enviar la solicitud. Revisá tu conexión e intentá de nuevo, o escribime por Telegram.", "sending": "Enviando…"},dlg=document.getElementById('book'),f=document.getElementById('bookform'),m=f.querySelector('.form-msg'),b=f.querySelector('button[type=submit]');
 const open=ev=>{if(ev)ev.preventDefault();if(dlg.showModal){dlg.showModal()}else{dlg.setAttribute('open','')};f.querySelector('input[name=name]').focus()};
 document.querySelectorAll('[data-book]').forEach(a=>a.addEventListener('click',open));
 dlg.querySelector('[data-close]').addEventListener('click',()=>dlg.close());

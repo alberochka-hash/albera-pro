@@ -12,7 +12,7 @@ EVENT = {
     "address": "Bonpland 1965, Palermo, Buenos Aires",
     "map_query": "Chaijaná, Bonpland 1965, Buenos Aires",
     # Адрес Google Apps Script (веб-приложение), куда уходят заявки. См. tools/booking/README.md
-    "booking_endpoint": "",
+    "booking_endpoint": "https://script.google.com/macros/s/AKfycbwA0dZeDyISH4a_gM9qWNRUFz0ZETY90EYMMiuBVDOgKNmEcaij7c8rgryx5hPyfj4/exec",
     "video": "HDsSoafAA2Q",               # YouTube-видео с прошлого вечера (id из ссылки youtu.be/...)
     "price_usd": 55,
     "max_guests": 6,                      # сколько мест можно забронировать в одной заявке
