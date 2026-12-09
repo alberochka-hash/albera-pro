@@ -23,4 +23,4 @@ GitHub Pages: Settings → Pages → Deploy from a branch → `main` / root. Д�
 ## Страница события с бронированием
 - `tools/event.py` — дата, место, цена, реквизиты оплаты и тексты страницы презентации альбома (`/dj/presentation/`) и страницы оплаты (`/dj/presentation/pay/`).
 - Фото интерьера: положите 3–4 файла `.jpg`/`.webp` в `assets/img/venue/` и пересоберите сайт — они заменят серые места под фото.
-- Заявки уходят в Google-таблицу, оплату проверяет бот @alberassist: инструкция в `tools/booking/README.md`.
+- Заявки уходят в Google-таблицу, чек об оплате гости присылают в Telegram @alberochka: инструкция в `tools/booking/README.md`.

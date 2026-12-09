@@ -3,7 +3,7 @@
 Всё, что в TODO(...), — места, которые нужно заполнить настоящими данными."""
 
 CONFIG = {
-    "telegram": "alberochka",          # проверьте ник: ссылка будет https://t.me/alberochka
+    "telegram": "alberochka",          # подтверждено Альберой 2026-12-09
     "instagram": "",                   # например "albera.pro" — пусто, значит не показываем
     "email": "",                       # пусто, значит не показываем
     "dj_channel": "",                  # Telegram-канал с анонсами вечеринок, если отдельный
@@ -131,11 +131,11 @@ T = {
   "p_body": [
     "Эта политика объясняет, какие персональные данные собирает сайт albera.pro и что с ними происходит. Оператор данных — Альбера Рогова (далее «я»). TODO(проверить текст с юристом с учётом законов стран, где вы работаете)",
     "## Какие данные я получаю",
-    "Когда вы оставляете заявку на мероприятие: имя, Telegram и по желанию телефон или WhatsApp, количество гостей и номер заявки. Когда вы пишете Telegram-боту @alberassist: ваш Telegram-аккаунт и скриншоты оплаты, которые вы отправляете.",
+    "Когда вы оставляете заявку на мероприятие: имя, Telegram и по желанию телефон или WhatsApp, количество гостей и номер заявки. Когда вы присылаете мне чек об оплате в Telegram: ваш Telegram-аккаунт и этот чек.",
     "## Зачем",
     "Только чтобы забронировать вам место, связаться с вами по поводу мероприятия, проверить оплату и подтвердить участие. Я не продаю и не передаю ваши данные для рекламы.",
     "## Где хранятся",
-    "Заявки сохраняются в моей Google-таблице (сервис Google), сообщения бота — в Telegram. Доступ к ним есть только у меня.",
+    "Заявки сохраняются в моей Google-таблице (сервис Google), переписка — в Telegram. Доступ к ним есть только у меня.",
     "## Сколько хранятся",
     "До окончания мероприятия и расчётов по нему, но не дольше 12 месяцев. После этого данные удаляются.",
     "## Ваши права",
@@ -253,11 +253,11 @@ T = {
   "p_body": [
     "Esta política explica qué datos personales recoge albera.pro y qué pasa con ellos. Responsable de los datos: Albera Rogova («yo»). TODO(revisar con un abogado según las leyes de los países donde trabajás)",
     "## Qué datos recibo",
-    "Al reservar un evento: nombre, Telegram y, si querés, teléfono o WhatsApp, cantidad de personas y número de reserva. Al escribir al bot de Telegram @alberassist: tu cuenta de Telegram y las capturas de pago que envíes.",
+    "Al reservar un evento: nombre, Telegram y, si querés, teléfono o WhatsApp, cantidad de personas y número de reserva. Al mandarme el comprobante por Telegram: tu cuenta de Telegram y ese comprobante.",
     "## Para qué",
     "Solo para reservar tu lugar, contactarte sobre el evento, verificar el pago y confirmar tu participación. No vendo ni cedo tus datos con fines publicitarios.",
     "## Dónde se guardan",
-    "Las reservas se guardan en mi hoja de cálculo de Google; los mensajes del bot, en Telegram. Solo yo tengo acceso.",
+    "Las reservas se guardan en mi hoja de cálculo de Google; los mensajes, en Telegram. Solo yo tengo acceso.",
     "## Por cuánto tiempo",
     "Hasta que termine el evento y se cierren los pagos, y nunca más de 12 meses. Después se eliminan.",
     "## Tus derechos",
@@ -375,11 +375,11 @@ T = {
   "p_body": [
     "This policy explains what personal data albera.pro collects and what happens to it. Data controller: Albera Rogova (“I”). TODO(have a lawyer review it for the countries where you work)",
     "## What I receive",
-    "When you book an event: your name, Telegram and, optionally, phone or WhatsApp, the number of guests and the booking number. When you message the Telegram bot @alberassist: your Telegram account and the payment screenshots you send.",
+    "When you book an event: your name, Telegram and, optionally, phone or WhatsApp, the number of guests and the booking number. When you send me a payment receipt on Telegram: your Telegram account and that receipt.",
     "## Why",
     "Only to book your place, contact you about the event, check your payment and confirm your attendance. I never sell or share your data for advertising.",
     "## Where it is stored",
-    "Bookings are kept in my Google Sheet; bot messages stay in Telegram. Only I have access.",
+    "Bookings are kept in my Google Sheet; messages stay in Telegram. Only I have access.",
     "## How long",
     "Until the event and its payments are settled, and no longer than 12 months. Then it is deleted.",
     "## Your rights",

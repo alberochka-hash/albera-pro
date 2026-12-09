@@ -31,7 +31,7 @@
 <main>
 <section class="band dj-hero"><div class="wrap">
   <span class="label">Step 2 of 2 · Payment</span><h1>Thank you for booking!</h1>
-  <p class="lead" style="margin-top:22px">One step left: payment. Choose the method that suits you, transfer the amount and tap “I've paid”: the bot will ask for a screenshot of the transfer.</p>
+  <p class="lead" style="margin-top:22px">One step left: payment. Choose the method that suits you and transfer the amount. Then send me the receipt on Telegram.</p>
   <ul class="facts">
     <li><b id="bid">—</b><span>Booking number</span></li>
     <li><b id="bg">1</b><span>Guests</span></li>
@@ -57,14 +57,14 @@
     <button class="btn ghost copy" type="button" data-copy="89146014786">Copy</button></p>
   </div></div>
   <div class="paid">
-    <a class="btn" id="paid" href="https://t.me/alberassist" target="_blank" rel="noopener">I've paid</a>
-    <p>This opens the Telegram bot @alberassist. Send it a screenshot of your transfer. I'll check the payment and the bot will confirm your place.</p>
+    <p>After paying, send the receipt or a screenshot to my Telegram @alberochka with your booking number. I'll check the payment and confirm your place.</p>
+    <a class="btn" id="paid" href="https://t.me/alberochka" target="_blank" rel="noopener">Send receipt on Telegram</a>
   </div>
-  <p style="color:var(--soft)">Trouble paying? Message me on Telegram. <a href="https://t.me/alberochka">Telegram</a> · <a href="../../../../en/dj/presentation/">Back to the event</a></p>
+  <p style="color:var(--soft)"><a href="../../../../en/dj/presentation/">Back to the event</a></p>
 </div></section>
 <script>
-{const C={"bot": "alberassist", "copied": "Copied", "copy": "Copy"},q=new URLSearchParams(location.search),id=(q.get('id')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,40),g=Math.max(1,Math.min(20,parseInt(q.get('g'))||1));
-if(id){document.getElementById('bid').textContent=id;document.getElementById('paid').href='https://t.me/'+C.bot+'?start='+id}
+{const C={"tg": "alberochka", "msg": "Hi! I've paid for the December 20 evening, booking ", "copied": "Copied", "copy": "Copy"},q=new URLSearchParams(location.search),id=(q.get('id')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,40),g=Math.max(1,Math.min(20,parseInt(q.get('g'))||1));
+if(id){document.getElementById('bid').textContent=id;document.getElementById('paid').href='https://t.me/'+C.tg+'?text='+encodeURIComponent(C.msg+id)}
 document.getElementById('bg').textContent=g;
 document.querySelectorAll('.pay').forEach(c=>{c.querySelector('.total').textContent=(+c.dataset.amount*g).toLocaleString('ru-RU')});
 document.querySelectorAll('.copy').forEach(x=>x.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(x.dataset.copy);x.textContent=C.copied;setTimeout(()=>x.textContent=C.copy,1600)}catch(e){}}));}

@@ -346,7 +346,7 @@ def pay_page(l):
     <p class="req"><small>{txt(_ml(p['field'], l))}</small><code>{html.escape(p['value'])}</code>
     <button class="btn ghost copy" type="button" data-copy="{html.escape(p['value'])}">{txt(e['copy'])}</button></p>
   </div>"""
-    cfg = json.dumps({"bot": EVENT["bot"], "copied": e["copied"], "copy": e["copy"]}, ensure_ascii=False)
+    cfg = json.dumps({"tg": CONFIG["telegram"], "msg": e["paid_msg"], "copied": e["copied"], "copy": e["copy"]}, ensure_ascii=False)
     body = f"""<section class="band dj-hero"><div class="wrap">
   <span class="label">{txt(e['pay_label'])}</span><h1>{txt(e['pay_h1'])}</h1>
   <p class="lead" style="margin-top:22px">{txt(e['pay_lead'])}</p>
@@ -360,14 +360,14 @@ def pay_page(l):
   <span class="label">{txt(e['pay_total'])}</span>
   <div class="grid g3" style="margin-top:18px">{cards}</div>
   <div class="paid">
-    <a class="btn" id="paid" href="https://t.me/{EVENT['bot']}" target="_blank" rel="noopener">{txt(e['paid_btn'])}</a>
     <p>{txt(e['paid_note'])}</p>
+    <a class="btn" id="paid" href="{tg()}" target="_blank" rel="noopener">{txt(e['paid_btn'])}</a>
   </div>
-  <p style="color:var(--soft)">{txt(e['pay_help'])} <a href="{tg()}">Telegram</a> · <a href="%HOME%{EVENT['slug']}">{txt(e['back'])}</a></p>
+  <p style="color:var(--soft)"><a href="%HOME%{EVENT['slug']}">{txt(e['back'])}</a></p>
 </div></section>
 <script>
 {{const C={cfg},q=new URLSearchParams(location.search),id=(q.get('id')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,40),g=Math.max(1,Math.min(20,parseInt(q.get('g'))||1));
-if(id){{document.getElementById('bid').textContent=id;document.getElementById('paid').href='https://t.me/'+C.bot+'?start='+id}}
+if(id){{document.getElementById('bid').textContent=id;document.getElementById('paid').href='https://t.me/'+C.tg+'?text='+encodeURIComponent(C.msg+id)}}
 document.getElementById('bg').textContent=g;
 document.querySelectorAll('.pay').forEach(c=>{{c.querySelector('.total').textContent=(+c.dataset.amount*g).toLocaleString('ru-RU')}});
 document.querySelectorAll('.copy').forEach(x=>x.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(x.dataset.copy);x.textContent=C.copied;setTimeout(()=>x.textContent=C.copy,1600)}}catch(e){{}}}}));}}
