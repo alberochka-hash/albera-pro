@@ -131,7 +131,7 @@ T = {
   "p_body": [
     "Эта политика объясняет, какие персональные данные собирает сайт albera.pro и что с ними происходит. Оператор данных — Альбера Рогова (далее «я»). TODO(проверить текст с юристом с учётом законов стран, где вы работаете)",
     "## Какие данные я получаю",
-    "Когда вы оставляете заявку на мероприятие: имя, телефон или WhatsApp, а также по желанию Telegram и email, количество гостей и номер заявки. Когда вы пишете Telegram-боту @alberassist: ваш Telegram-аккаунт и скриншоты оплаты, которые вы отправляете.",
+    "Когда вы оставляете заявку на мероприятие: имя, Telegram и по желанию телефон или WhatsApp, количество гостей и номер заявки. Когда вы пишете Telegram-боту @alberassist: ваш Telegram-аккаунт и скриншоты оплаты, которые вы отправляете.",
     "## Зачем",
     "Только чтобы забронировать вам место, связаться с вами по поводу мероприятия, проверить оплату и подтвердить участие. Я не продаю и не передаю ваши данные для рекламы.",
     "## Где хранятся",
@@ -253,7 +253,7 @@ T = {
   "p_body": [
     "Esta política explica qué datos personales recoge albera.pro y qué pasa con ellos. Responsable de los datos: Albera Rogova («yo»). TODO(revisar con un abogado según las leyes de los países donde trabajás)",
     "## Qué datos recibo",
-    "Al reservar un evento: nombre, teléfono o WhatsApp y, si querés, Telegram y email, cantidad de personas y número de reserva. Al escribir al bot de Telegram @alberassist: tu cuenta de Telegram y las capturas de pago que envíes.",
+    "Al reservar un evento: nombre, Telegram y, si querés, teléfono o WhatsApp, cantidad de personas y número de reserva. Al escribir al bot de Telegram @alberassist: tu cuenta de Telegram y las capturas de pago que envíes.",
     "## Para qué",
     "Solo para reservar tu lugar, contactarte sobre el evento, verificar el pago y confirmar tu participación. No vendo ni cedo tus datos con fines publicitarios.",
     "## Dónde se guardan",
@@ -375,7 +375,7 @@ T = {
   "p_body": [
     "This policy explains what personal data albera.pro collects and what happens to it. Data controller: Albera Rogova (“I”). TODO(have a lawyer review it for the countries where you work)",
     "## What I receive",
-    "When you book an event: your name, phone or WhatsApp and, optionally, Telegram and email, the number of guests and the booking number. When you message the Telegram bot @alberassist: your Telegram account and the payment screenshots you send.",
+    "When you book an event: your name, Telegram and, optionally, phone or WhatsApp, the number of guests and the booking number. When you message the Telegram bot @alberassist: your Telegram account and the payment screenshots you send.",
     "## Why",
     "Only to book your place, contact you about the event, check your payment and confirm your attendance. I never sell or share your data for advertising.",
     "## Where it is stored",

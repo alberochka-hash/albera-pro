@@ -278,7 +278,7 @@ def event_page(l):
   <span class="label">{txt(e['label'])}</span><h1>{txt(e['h1'])}</h1>
   <p class="lead" style="margin-top:22px">{txt(e['lead'])}</p>
   {facts}
-  <div class="actions"><a class="btn" href="#book">{txt(e['book_btn'])}</a><a class="btn ghost" href="{maps}" target="_blank" rel="noopener">{txt(e['map_btn'])}</a></div>
+  <div class="actions"><a class="btn" href="#book" data-book>{txt(e['book_btn'])}</a><a class="btn ghost" href="{maps}" target="_blank" rel="noopener">{txt(e['map_btn'])}</a></div>
 </div></section>
 <section class="band"><div class="wrap">
   <span class="label">{txt(e['inc_label'])}</span><h2>{txt(e['inc_h2'])}</h2>
@@ -296,29 +296,38 @@ def event_page(l):
   <div class="gallery">{gal}</div>
   <iframe class="map" src="{embed}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="{html.escape(EVENT['venue'])}"></iframe>
 </div></section>
-<section class="band cream" id="book"><div class="wrap split" style="align-items:start">
-  <div><span class="label">{txt(e['price_label'])}</span><h2>{txt(e['price_h2'])}</h2><p>{txt(e['price_p'])}</p>
-    <div class="rule"></div><span class="label">{txt(e['form_label'])}</span><p class="lead">{txt(e['form_p'])}</p></div>
+<section class="band cream" id="price"><div class="wrap split">
+  <div><span class="label">{txt(e['price_label'])}</span><h2>{txt(e['price_h2'])}</h2><p>{txt(e['price_p'])}</p></div>
+  <div><p class="lead">{txt(e['form_p'])}</p><div class="actions"><a class="btn" href="#book" data-book>{txt(e['book_btn'])}</a></div></div>
+</div></section>
+<dialog class="modal" id="book" aria-labelledby="book-h">
   <form class="form" id="bookform" novalidate>
-    <h3>{txt(e['form_h2'])}</h3>
+    <button class="x" type="button" aria-label="{html.escape(e['close'])}" data-close>×</button>
+    <span class="label">{txt(e['form_label'])} · {EVENT['price_usd']} USD</span>
+    <h3 id="book-h">{txt(e['form_h2'])}</h3>
+    <p class="note">{txt(_ev_date(l))}, {txt(EVENT['time'])} · {txt(EVENT['venue'])}</p>
     <label>{txt(e['f_name'])}<input name="name" required autocomplete="name" maxlength="120"></label>
-    <label>{txt(e['f_phone'])}<input name="phone" type="tel" required autocomplete="tel" maxlength="40" pattern="[+0-9 ()\\-]{{6,}}"></label>
-    <label>{txt(e['f_tg'])}<input name="telegram" maxlength="60" placeholder="@username"></label>
-    <label>{txt(e['f_email'])}<input name="email" type="email" autocomplete="email" maxlength="120"></label>
+    <label>{txt(e['f_tg'])}<input name="telegram" required maxlength="60" placeholder="@username" pattern="@?[A-Za-z0-9_]{{4,32}}"></label>
+    <label>{txt(e['f_phone'])}<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
     <label>{txt(e['f_guests'])}<select name="guests">{guests}</select></label>
     <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
     <label class="check"><input type="checkbox" name="consent" value="yes" required><span>{txt(e['f_consent'])} <a href="%HOME%privacy/" target="_blank">{txt(e['f_policy'])}</a></span></label>
     <button class="btn" type="submit">{txt(e['f_submit'])}</button>
     <p class="form-msg" role="alert" hidden></p>
   </form>
-</div></section>
+</dialog>
 <script>
-{{const C={cfg},f=document.getElementById('bookform'),m=f.querySelector('.form-msg'),b=f.querySelector('button');
+{{const C={cfg},dlg=document.getElementById('book'),f=document.getElementById('bookform'),m=f.querySelector('.form-msg'),b=f.querySelector('button[type=submit]');
+const open=ev=>{{if(ev)ev.preventDefault();if(dlg.showModal){{dlg.showModal()}}else{{dlg.setAttribute('open','')}};f.querySelector('input[name=name]').focus()}};
+document.querySelectorAll('[data-book]').forEach(a=>a.addEventListener('click',open));
+dlg.querySelector('[data-close]').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',ev=>{{if(ev.target===dlg)dlg.close()}});
+if(location.hash==='#book')open();
 f.addEventListener('submit',async ev=>{{ev.preventDefault();m.hidden=true;
  if(!f.checkValidity()){{f.reportValidity();return}}
  const d=new FormData(f);if(d.get('website'))return;
  const id='AL'+Date.now().toString(36).slice(-4).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();
- d.delete('website');d.set('id',id);d.set('lang',C.lang);
+ d.delete('website');d.set('id',id);d.set('lang',C.lang);d.set('telegram','@'+String(d.get('telegram')).replace(/^@/,''));
  const txt=b.textContent;b.disabled=true;b.textContent=C.sending;
  try{{if(C.ep){{await fetch(C.ep,{{method:'POST',mode:'no-cors',body:new URLSearchParams(d)}})}}else{{console.warn('booking_endpoint не задан: заявка не сохранена')}}
   location.href='pay/?id='+id+'&g='+d.get('guests');

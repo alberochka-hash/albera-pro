@@ -18,7 +18,7 @@ const METHODS = {
   sbp:   { label: 'СБП (рубли)', amount: 4600, cur: 'RUB', req: 'СБП по номеру: 89146014786' },
 };
 
-const HEADERS = ['Дата заявки', 'Номер', 'Имя', 'Телефон', 'Telegram', 'Email', 'Гостей', 'Язык',
+const HEADERS = ['Дата заявки', 'Номер', 'Имя', 'Telegram', 'Телефон', 'Гостей', 'Язык',
   'Согласие на обработку ПД', 'Статус оплаты', 'Способ оплаты', 'Сумма к оплате',
   'Сумма на скриншоте', 'Telegram гостя', 'chat_id', 'Оплата подтверждена'];
 const COL = {}; HEADERS.forEach((h, i) => COL[h] = i + 1);
@@ -67,7 +67,7 @@ function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setM
 function handleBooking(p) {
   const clean = (v, n) => String(v || '').replace(/^[=+\-@]+/, '').trim().slice(0, n); // защита от формул в таблице
   const id = String(p.id || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
-  if (!id || !p.name || !p.phone) return { ok: false, error: 'missing' };
+  if (!id || !p.name || !p.telegram) return { ok: false, error: 'missing' };
   if (p.consent !== 'yes') return { ok: false, error: 'consent' };
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
@@ -78,16 +78,15 @@ function handleBooking(p) {
     row[COL['Дата заявки'] - 1] = new Date();
     row[COL['Номер'] - 1] = id;
     row[COL['Имя'] - 1] = clean(p.name, 120);
-    row[COL['Телефон'] - 1] = "'" + clean(p.phone, 40);
+    row[COL['Телефон'] - 1] = p.phone ? "'" + clean(p.phone, 40) : '';
     row[COL['Telegram'] - 1] = clean(String(p.telegram || '').replace(/^@/, ''), 60);
-    row[COL['Email'] - 1] = clean(p.email, 120);
     row[COL['Гостей'] - 1] = g;
     row[COL['Язык'] - 1] = clean(p.lang, 5);
     row[COL['Согласие на обработку ПД'] - 1] = 'да, ' + Utilities.formatDate(new Date(), 'America/Argentina/Buenos_Aires', 'dd.MM.yyyy HH:mm');
     row[COL['Статус оплаты'] - 1] = ST_WAIT;
     sh.appendRow(row);
   } finally { lock.releaseLock(); }
-  notifyAdmin('🆕 Новая заявка ' + id + '\n' + p.name + ', ' + p.phone + (p.telegram ? ', ' + p.telegram : '') + '\nГостей: ' + (p.guests || 1));
+  notifyAdmin('🆕 Новая заявка ' + id + '\n' + p.name + ', TG ' + p.telegram + (p.phone ? ', ' + p.phone : '') + '\nГостей: ' + (p.guests || 1));
   return { ok: true };
 }
 
