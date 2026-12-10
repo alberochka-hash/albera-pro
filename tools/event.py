@@ -14,15 +14,15 @@ EVENT = {
     # Адрес Google Apps Script (веб-приложение), куда уходят заявки. См. tools/booking/README.md
     "booking_endpoint": "https://script.google.com/macros/s/AKfycbwA0dZeDyISH4a_gM9qWNRUFz0ZETY90EYMMiuBVDOgKNmEcaij7c8rgryx5hPyfj4/exec",
     "video": "HDsSoafAA2Q",               # YouTube-видео с прошлого вечера (id из ссылки youtu.be/...)
-    "price_usd": 55,
+    "price_usd": 45,
     "max_guests": 6,                      # сколько мест можно забронировать в одной заявке
     # Способы оплаты. Сумма указана за одного гостя.
     "pay": [
-        {"id": "bybit", "name": "Bybit", "amount": 55, "cur": "USDT",
+        {"id": "bybit", "name": "Bybit", "amount": 45, "cur": "USDT",
          "field": {"ru": "Bybit UID", "es": "Bybit UID", "en": "Bybit UID"}, "value": "145800505"},
-        {"id": "mp", "name": "Mercado Pago", "amount": 90000, "cur": "ARS",
+        {"id": "mp", "name": "Mercado Pago", "amount": 73600, "cur": "ARS",
          "field": {"ru": "Алиас", "es": "Alias", "en": "Alias"}, "value": "alberochka"},
-        {"id": "sbp", "name": {"ru": "СБП, рубли", "es": "SBP (rublos)", "en": "SBP (rubles)"}, "amount": 4600, "cur": "RUB",
+        {"id": "sbp", "name": {"ru": "СБП, рубли", "es": "SBP (rublos)", "en": "SBP (rubles)"}, "amount": 3760, "cur": "RUB",
          "field": {"ru": "Номер телефона", "es": "Teléfono", "en": "Phone number"}, "value": "89146014786"},
     ],
 }
@@ -51,7 +51,7 @@ E = {
   "venue_p": "Уютный ресторан узбекской кухни в Палермо.",
   "map_btn": "Открыть на карте",
   "photo_slot": "Фото интерьера",
-  "price_label": "Стоимость", "price_h2": "55 USD за гостя",
+  "price_label": "Стоимость", "price_h2": "45 USD за гостя",
   "price_p": "В стоимость входят фуршет, мастер-класс и весь вечер музыки. Оплатить можно в долларах (USDT), песо или рублях, способ выберете после заявки.",
   "form_label": "Бронирование", "form_h2": "Заявка на участие",
   "form_p": "Оставьте имя и Telegram, и мы сразу перейдём к оплате. Место закрепляется за вами после подтверждения оплаты.",
@@ -101,7 +101,7 @@ E = {
   "venue_p": "Un acogedor restaurante de cocina uzbeka en Palermo.",
   "map_btn": "Ver en el mapa",
   "photo_slot": "Foto del salón",
-  "price_label": "Precio", "price_h2": "55 USD por persona",
+  "price_label": "Precio", "price_h2": "45 USD por persona",
   "price_p": "Incluye catering, taller y toda la noche de música. Podés pagar en dólares (USDT), pesos o rublos: elegís el medio después de la reserva.",
   "form_label": "Reserva", "form_h2": "Solicitud de reserva",
   "form_p": "Dejá tu nombre y tu Telegram y pasamos directo al pago. Tu lugar queda confirmado cuando verificamos el pago.",
@@ -150,7 +150,7 @@ E = {
   "venue_p": "A cosy Uzbek restaurant in Palermo.",
   "map_btn": "Open in maps",
   "photo_slot": "Interior photo",
-  "price_label": "Price", "price_h2": "55 USD per guest",
+  "price_label": "Price", "price_h2": "45 USD per guest",
   "price_p": "Includes the buffet, the workshop and a whole night of music. Pay in dollars (USDT), pesos or rubles: you choose after booking.",
   "form_label": "Booking", "form_h2": "Booking request",
   "form_p": "Leave your name and Telegram and we'll go straight to payment. Your place is confirmed once the payment is verified.",
