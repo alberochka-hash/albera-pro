@@ -283,6 +283,7 @@ def event_page(l):
 <section class="band"><div class="wrap">
   <span class="label">{txt(e['inc_label'])}</span><h2>{txt(e['inc_h2'])}</h2>
   <div class="grid g4" style="margin-top:28px">{inc}</div>
+  <p class="lead inc-note">{txt(e['inc_note'])}</p>
 </div></section>
 {video}
 <section class="band mist"><div class="wrap prose">
