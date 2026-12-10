@@ -39,7 +39,7 @@ E = {
   "inc_label": "Что будет", "inc_h2": "Программа вечера",
   "inc": [
     ("Презентация альбома", "«Мы уже великие». Расскажу, как рождались треки, и мы послушаем их вместе."),
-    ("DJ-сет", "Музыка, под которую хочется двигаться. Я играю весь вечер, танцуем вместе."),
+    ("DJ-сет", "Мои композиции, песни, которые я сочинила сама, а ещё всем известные хиты, под которые можно подпевать и танцевать. Я играю весь вечер."),
     ("Фуршет", "Блюда ресторана Chaijaná уже включены в стоимость билета."),
     ("Мастер-класс по вокалу", "От самого большого вокального блогера СНГ — Александры Стройцевой. Покажет, как раскрыть свой природный голос, даже если вы никогда не пели."),
   ],
@@ -89,7 +89,7 @@ E = {
   "inc_label": "Qué habrá", "inc_h2": "Programa de la noche",
   "inc": [
     ("Presentación del álbum", "«Мы уже великие» («Ya somos grandes»). Te cuento cómo nacieron los temas y los escuchamos juntos."),
-    ("DJ set", "Música que dan ganas de bailar. Pincho toda la noche y bailamos juntos."),
+    ("DJ set", "Mis propias composiciones, canciones que escribí yo, y también hits que todos conocen para cantar y bailar. Pincho toda la noche."),
     ("Catering", "Los platos de Chaijaná ya están incluidos en la entrada."),
     ("Taller de canto", "Con la bloguera vocal más grande de la CEI, Alexandra Stroytseva. Te muestra cómo liberar tu voz natural, aunque nunca hayas cantado."),
   ],
@@ -138,7 +138,7 @@ E = {
   "inc_label": "What's on", "inc_h2": "The programme",
   "inc": [
     ("Album presentation", "«Мы уже великие» (“We Are Already Great”). I'll share how the tracks came to be, and we'll listen to them together."),
-    ("DJ set", "Music that makes you want to move. I play all night, and we dance together."),
+    ("DJ set", "My own compositions, songs I wrote myself, plus hits everyone knows to sing along and dance to. I play all night."),
     ("Buffet", "Dishes from Chaijaná are included in the ticket."),
     ("Singing workshop", "With the biggest vocal blogger in the CIS, Alexandra Stroytseva. She shows how to open up your natural voice, even if you've never sung."),
   ],
