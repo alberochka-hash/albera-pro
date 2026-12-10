@@ -40,7 +40,7 @@ E = {
   "inc": [
     ("Презентация альбома", "«Мы уже великие». Расскажу, как рождались треки, и мы послушаем их вместе."),
     ("DJ-сет", "Мои композиции, песни, которые я сочинила сама, а ещё всем известные хиты, под которые можно подпевать и танцевать. Я играю весь вечер."),
-    ("Фуршет", "Блюда ресторана Chaijaná уже включены в стоимость билета."),
+    ("Фуршет", "Блюда ресторана Chaijaná уже включены в стоимость билета. Будет богатый фуршетный стол, алкогольные и безалкогольные напитки."),
     ("Мастер-класс по вокалу", "От самого большого вокального блогера СНГ — Александры Стройцевой. Покажет, как раскрыть свой природный голос, даже если вы никогда не пели."),
   ],
   "video_label": "Как это было", "video_h2": "Прошлый вечер",
@@ -90,7 +90,7 @@ E = {
   "inc": [
     ("Presentación del álbum", "«Мы уже великие» («Ya somos grandes»). Te cuento cómo nacieron los temas y los escuchamos juntos."),
     ("DJ set", "Mis propias composiciones, canciones que escribí yo, y también hits que todos conocen para cantar y bailar. Pincho toda la noche."),
-    ("Catering", "Los platos de Chaijaná ya están incluidos en la entrada."),
+    ("Catering", "Los platos de Chaijaná ya están incluidos en la entrada. Habrá una mesa abundante y bebidas con y sin alcohol."),
     ("Taller de canto", "Con la bloguera vocal más grande de la CEI, Alexandra Stroytseva. Te muestra cómo liberar tu voz natural, aunque nunca hayas cantado."),
   ],
   "video_label": "Cómo fue", "video_h2": "La noche anterior",
@@ -139,7 +139,7 @@ E = {
   "inc": [
     ("Album presentation", "«Мы уже великие» (“We Are Already Great”). I'll share how the tracks came to be, and we'll listen to them together."),
     ("DJ set", "My own compositions, songs I wrote myself, plus hits everyone knows to sing along and dance to. I play all night."),
-    ("Buffet", "Dishes from Chaijaná are included in the ticket."),
+    ("Buffet", "Dishes from Chaijaná are included in the ticket. Expect a generous buffet table, plus alcoholic and non-alcoholic drinks."),
     ("Singing workshop", "With the biggest vocal blogger in the CIS, Alexandra Stroytseva. She shows how to open up your natural voice, even if you've never sung."),
   ],
   "video_label": "How it was", "video_h2": "Our last evening",
