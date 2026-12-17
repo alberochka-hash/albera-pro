@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/dj/presentation/:path*", "destination": "/dj/coffee-rave/", "permanent": false },
+    { "source": "/es/dj/presentation/:path*", "destination": "/es/dj/coffee-rave/", "permanent": false },
+    { "source": "/en/dj/presentation/:path*", "destination": "/en/dj/coffee-rave/", "permanent": false }
+  ]
+}

@@ -164,7 +164,7 @@ footer .small{grid-column:1/-1;font-size:13px;border-top:1px solid var(--line);p
 .paid{margin:40px 0 24px;padding:28px;background:var(--mist);display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
 .paid p{margin:0;max-width:60ch;color:var(--soft)}
 .video{margin-top:28px;aspect-ratio:16/9;background:var(--mist);border:1px solid var(--line)}
-.video iframe{width:100%;height:100%;border:0;display:block}
+.video iframe,.video video{width:100%;height:100%;border:0;display:block;object-fit:cover;background:#000}
 .modal{border:0;padding:0;background:transparent;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
 .modal::backdrop{background:rgba(26,9,5,.45);backdrop-filter:blur(3px)}
 .modal .form{position:relative;box-shadow:0 24px 60px rgba(26,9,5,.18)}
@@ -174,3 +174,6 @@ footer .small{grid-column:1/-1;font-size:13px;border-top:1px solid var(--line);p
 .modal[open]{animation:pop .25s ease-out}
 @keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .inc-note{margin:32px auto 0;max-width:68ch;text-align:center;color:var(--merlo)}
+.modal [hidden]{display:none}
+.modal .ok h3{margin:0}
+.modal .ok p{margin:0}

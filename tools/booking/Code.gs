@@ -11,7 +11,7 @@ const NOTIFY_BY_EMAIL = true;   // присылать письмо о каждо
 const HEADERS = ['Дата заявки', 'Номер', 'Имя', 'Telegram', 'Телефон', 'Гостей', 'Язык',
   'Согласие на обработку ПД', 'Статус оплаты', 'Способ оплаты', 'Комментарий'];
 const COL = {}; HEADERS.forEach((h, i) => COL[h] = i + 1);
-const STATUSES = ['ожидает оплаты', 'чек получен', 'оплачено ✅', 'отмена'];
+const STATUSES = ['ожидает оплаты', 'чек получен', 'оплачено ✅', 'отмена', 'бесплатно'];
 const METHODS = ['Bybit', 'Mercado Pago', 'СБП'];
 
 // ===== Первый запуск: создаёт лист, заголовки и выпадающие списки =====
@@ -60,12 +60,13 @@ function handleBooking(p) {
     row[COL['Гостей'] - 1] = Math.max(1, Math.min(20, parseInt(p.guests, 10) || 1));
     row[COL['Язык'] - 1] = clean(p.lang, 5);
     row[COL['Согласие на обработку ПД'] - 1] = 'да, ' + Utilities.formatDate(new Date(), 'America/Argentina/Buenos_Aires', 'dd.MM.yyyy HH:mm');
-    row[COL['Статус оплаты'] - 1] = STATUSES[0];
+    row[COL['Статус оплаты'] - 1] = p.free === 'yes' ? 'бесплатно' : STATUSES[0];
+    row[COL['Комментарий'] - 1] = clean(p.event, 80); // название события, например Coffee Rave
     sh.appendRow(row);
   } finally { lock.releaseLock(); }
   if (NOTIFY_BY_EMAIL) {
     try {
-      MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Новая заявка ' + id,
+      MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Новая заявка ' + id + (p.event ? ' · ' + clean(p.event, 80) : ''),
         row[COL['Имя'] - 1] + ', ' + row[COL['Telegram'] - 1] + (p.phone ? ', ' + p.phone : '') + '\nГостей: ' + row[COL['Гостей'] - 1] +
         '\n\nТаблица: ' + SpreadsheetApp.getActive().getUrl());
     } catch (err) { console.error(err); }

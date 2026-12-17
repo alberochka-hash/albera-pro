@@ -131,9 +131,9 @@ T = {
   "p_body": [
     "Эта политика объясняет, какие персональные данные собирает сайт albera.pro и что с ними происходит. Оператор данных — Альбера Рогова (далее «я»). TODO(проверить текст с юристом с учётом законов стран, где вы работаете)",
     "## Какие данные я получаю",
-    "Когда вы оставляете заявку на мероприятие: имя, Telegram и по желанию телефон или WhatsApp, количество гостей и номер заявки. Когда вы присылаете мне чек об оплате в Telegram: ваш Telegram-аккаунт и этот чек.",
+    "Когда вы оставляете заявку или регистрируетесь на мероприятие: имя, Telegram, по желанию телефон или WhatsApp, количество гостей и номер заявки. Когда вы присылаете мне чек об оплате в Telegram: ваш Telegram-аккаунт и этот чек.",
     "## Зачем",
-    "Только чтобы забронировать вам место, связаться с вами по поводу мероприятия, проверить оплату и подтвердить участие. Я не продаю и не передаю ваши данные для рекламы.",
+    "Чтобы забронировать вам место, связаться с вами по поводу мероприятия, проверить оплату (если мероприятие платное) и подтвердить участие. Если вы дали согласие на рассылку, я также пишу вам в Telegram о следующих событиях. Отписаться можно в любой момент: просто напишите «стоп» в ответ или мне в Telegram @alberochka. Я не продаю и не передаю ваши данные для рекламы.",
     "## Где хранятся",
     "Заявки сохраняются в моей Google-таблице (сервис Google), переписка — в Telegram. Доступ к ним есть только у меня.",
     "## Сколько хранятся",
@@ -141,7 +141,7 @@ T = {
     "## Ваши права",
     "Вы можете в любой момент узнать, какие данные о вас хранятся, исправить их или попросить удалить, а также отозвать согласие. Для этого напишите мне в Telegram @alberochka.",
     "## Согласие",
-    "Отмечая галочку в форме заявки, вы соглашаетесь на обработку ваших персональных данных на условиях этой политики.",
+    "Отмечая галочку в форме заявки или регистрации, вы соглашаетесь на обработку ваших персональных данных на условиях этой политики и, если это указано в форме, на получение рассылки о событиях в Telegram.",
   ],
 },
 "es": {
@@ -253,9 +253,9 @@ T = {
   "p_body": [
     "Esta política explica qué datos personales recoge albera.pro y qué pasa con ellos. Responsable de los datos: Albera Rogova («yo»). TODO(revisar con un abogado según las leyes de los países donde trabajás)",
     "## Qué datos recibo",
-    "Al reservar un evento: nombre, Telegram y, si querés, teléfono o WhatsApp, cantidad de personas y número de reserva. Al mandarme el comprobante por Telegram: tu cuenta de Telegram y ese comprobante.",
+    "Al reservar o inscribirte a un evento: nombre, Telegram, si querés teléfono o WhatsApp, cantidad de personas y número de reserva. Al mandarme el comprobante por Telegram: tu cuenta de Telegram y ese comprobante.",
     "## Para qué",
-    "Solo para reservar tu lugar, contactarte sobre el evento, verificar el pago y confirmar tu participación. No vendo ni cedo tus datos con fines publicitarios.",
+    "Para reservar tu lugar, contactarte sobre el evento, verificar el pago (si el evento es pago) y confirmar tu participación. Si diste tu consentimiento, también te escribo por Telegram sobre próximos eventos. Podés darte de baja cuando quieras: respondé «stop» o escribime a @alberochka. No vendo ni cedo tus datos con fines publicitarios.",
     "## Dónde se guardan",
     "Las reservas se guardan en mi hoja de cálculo de Google; los mensajes, en Telegram. Solo yo tengo acceso.",
     "## Por cuánto tiempo",
@@ -263,7 +263,7 @@ T = {
     "## Tus derechos",
     "Podés pedir en cualquier momento acceder a tus datos, corregirlos o eliminarlos, y retirar tu consentimiento. Escribime por Telegram a @alberochka.",
     "## Consentimiento",
-    "Al marcar la casilla del formulario aceptás el tratamiento de tus datos personales según esta política.",
+    "Al marcar la casilla del formulario aceptás el tratamiento de tus datos personales según esta política y, si así lo indica el formulario, recibir novedades de eventos por Telegram.",
   ],
 },
 "en": {
@@ -375,9 +375,9 @@ T = {
   "p_body": [
     "This policy explains what personal data albera.pro collects and what happens to it. Data controller: Albera Rogova (“I”). TODO(have a lawyer review it for the countries where you work)",
     "## What I receive",
-    "When you book an event: your name, Telegram and, optionally, phone or WhatsApp, the number of guests and the booking number. When you send me a payment receipt on Telegram: your Telegram account and that receipt.",
+    "When you book or register for an event: your name, Telegram, optionally phone or WhatsApp, the number of guests and the booking number. When you send me a payment receipt on Telegram: your Telegram account and that receipt.",
     "## Why",
-    "Only to book your place, contact you about the event, check your payment and confirm your attendance. I never sell or share your data for advertising.",
+    "To book your place, contact you about the event, check your payment (for paid events) and confirm your attendance. If you have consented, I also message you on Telegram about upcoming events. You can unsubscribe at any time: reply “stop” or message me at @alberochka. I never sell or share your data for advertising.",
     "## Where it is stored",
     "Bookings are kept in my Google Sheet; messages stay in Telegram. Only I have access.",
     "## How long",
@@ -385,7 +385,7 @@ T = {
     "## Your rights",
     "You can ask at any time to see, correct or delete your data, or withdraw your consent. Message me on Telegram at @alberochka.",
     "## Consent",
-    "By ticking the box in the booking form you agree to the processing of your personal data under this policy.",
+    "By ticking the box in a booking or registration form you agree to the processing of your personal data under this policy and, where the form says so, to receiving event updates on Telegram.",
   ],
 },
 }
