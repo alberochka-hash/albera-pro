@@ -264,7 +264,13 @@ def event_page(l):
     map_btn = f'<a class="btn ghost" href="{maps}" target="_blank" rel="noopener">{txt(e["map_btn"])}</a>' if maps else ""
     map_frame = f'<iframe class="map" src="https://www.google.com/maps?q={quote(mq)}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="map"></iframe>' if addr else ""
     video = ""
-    if EVENT.get("video"):
+    if EVENT.get("video_file"):
+        vf = html.escape(EVENT["video_file"]); poster = vf.rsplit(".", 1)[0] + ".jpg"
+        video = f"""<section class="band cream"><div class="wrap">
+  <span class="label">{txt(e['video_label'])}</span><h2>{txt(e['video_h2'])}</h2><p class="lead">{txt(e['video_p'])}</p>
+  <div class="video"><video src="%UP%{vf}" poster="%UP%{poster}" controls playsinline preload="metadata"></video></div>
+</div></section>"""
+    elif EVENT.get("video"):
         vid = html.escape(EVENT["video"])
         video = f"""<section class="band cream"><div class="wrap">
   <span class="label">{txt(e['video_label'])}</span><h2>{txt(e['video_h2'])}</h2><p class="lead">{txt(e['video_p'])}</p>

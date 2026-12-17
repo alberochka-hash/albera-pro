@@ -14,7 +14,8 @@ EVENT = {
     "map_link": "https://www.google.com/maps/place/?q=place_id:ChIJx40nZgC1vJURfFueYK5JR7A",
     # Адрес Google Apps Script (веб-приложение), куда уходят заявки. См. tools/booking/README.md
     "booking_endpoint": "https://script.google.com/macros/s/AKfycbwA0dZeDyISH4a_gM9qWNRUFz0ZETY90EYMMiuBVDOgKNmEcaij7c8rgryx5hPyfj4/exec",
-    "video": "HDsSoafAA2Q",               # YouTube-видео с прошлого вечера (id из ссылки youtu.be/...)
+    "video_file": "assets/video/coffee-rave.mp4",  # своё видео с прошлого Coffee Rave (обложка: тот же путь .jpg)
+    "video": "",                          # или YouTube-видео (id из ссылки youtu.be/...)
     "max_guests": 6,                      # сколько человек можно записать в одной регистрации
 }
 
@@ -39,8 +40,8 @@ E = {
     ("Танцы", "Двигаемся, сколько хочется. Coffee Rave — это про бодрость, музыку и хороших людей рядом."),
   ],
   "inc_note": "Всё это бесплатно. Просто приходите: попить кофе или чай, съесть что-нибудь вкусное, послушать живую скрипку и потанцевать. Единственное условие — заранее зарегистрироваться, чтобы мы знали, сколько вас будет.",
-  "video_label": "Как это было", "video_h2": "Атмосфера наших вечеров",
-  "video_p": "Чтобы почувствовать настроение, посмотрите, как прошла наша прошлая встреча.",
+  "video_label": "Как это было", "video_h2": "Прошлый Coffee Rave",
+  "video_p": "Чтобы почувствовать настроение, посмотрите, как прошёл наш прошлый кофе-рейв.",
   "venue_label": "Место", "venue_h2": "Las Auroras café",
   "venue_p": "Уютное кафе на границе Бельграно и Нуньеса.",
   "map_btn": "Открыть на карте",
@@ -81,8 +82,8 @@ E = {
     ("Baile", "Bailamos todo lo que quieras. Coffee Rave es energía, música y buena gente."),
   ],
   "inc_note": "Todo esto es gratis. Solo vení: tomá un café o un té, comé algo rico y bailá. La única condición es inscribirte antes, así sabemos cuántos vamos a ser.",
-  "video_label": "Cómo fue", "video_h2": "El clima de nuestros encuentros",
-  "video_p": "Para sentir el ambiente, mirá cómo fue nuestro encuentro anterior.",
+  "video_label": "Cómo fue", "video_h2": "El Coffee Rave anterior",
+  "video_p": "Para sentir el ambiente, mirá cómo fue nuestro último coffee rave.",
   "venue_label": "Lugar", "venue_h2": "Las Auroras café",
   "venue_p": "Un café acogedor en el límite entre Belgrano y Núñez.",
   "map_btn": "Ver en el mapa",
@@ -123,8 +124,8 @@ E = {
     ("Dancing", "Dance as much as you like. Coffee Rave is about energy, music and good people around you."),
   ],
   "inc_note": "All of this is free. Just come: have a coffee or tea, eat something tasty and dance. The only condition is to register in advance so we know how many of you to expect.",
-  "video_label": "How it was", "video_h2": "The feel of our evenings",
-  "video_p": "To get a feel for the atmosphere, watch how our previous evening went.",
+  "video_label": "How it was", "video_h2": "Our last Coffee Rave",
+  "video_p": "To get a feel for the atmosphere, watch how our last coffee rave went.",
   "venue_label": "Venue", "venue_h2": "Las Auroras café",
   "venue_p": "A cosy café on the border of Belgrano and Núñez.",
   "map_btn": "Open in maps",
