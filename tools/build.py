@@ -10,7 +10,7 @@ import json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGS = ["ru", "es", "en"]            # ru — в корне сайта, es и en — в папках
-PAGES = ["", "consultations/", "about/", "dj/", "contacts/", "privacy/", EVENT["slug"], EVENT["slug"] + "pay/"]
+PAGES = ["", "consultations/", "about/", "dj/", "contacts/", "privacy/", EVENT["slug"]]
 SITE = "https://albera.pro/"
 MONTHS = {"ru": "янв фев мар апр мая июн июл авг сен окт ноя дек", "es": "ene feb mar abr may jun jul ago sep oct nov dic", "en": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec"}
 
@@ -193,8 +193,8 @@ def dj(l):
     evs = list(EVENTS)
     if not EVENT["date"] or EVENT["date"] >= today:
         evs.append({"date": EVENT["date"] or "9999-12-31", "soon": not EVENT["date"],
-                    "title": {x: E[x]["h1"] for x in LANGS}, "place": {x: f'{EVENT["venue"]}, Buenos Aires' for x in LANGS},
-                    "price": f'{EVENT["price_usd"]} USD', "link": "%HOME%" + EVENT["slug"], "btn": {x: E[x]["book_btn"] for x in LANGS}})
+                    "title": {x: E[x]["h1"] for x in LANGS}, "place": {x: f'{EVENT.get("venue") or E[x]["area"]}, {EVENT.get("address") or "Buenos Aires"}' for x in LANGS},
+                    "price": {x: E[x]["free"] for x in LANGS}, "link": "%HOME%" + EVENT["slug"], "btn": {x: E[x]["book_btn"] for x in LANGS}})
     up = sorted([e for e in evs if e["date"] >= today], key=lambda e: e["date"])
     mon = MONTHS[l].split()
     if up:
@@ -203,7 +203,7 @@ def dj(l):
             y, m, d = e["date"].split("-")
             g = lambda k: e.get(k, {}).get(l, "") if isinstance(e.get(k), dict) else e.get(k, "")
             dt = f'<div class="date"><small>{txt(E[l]["date_soon"])}</small></div>' if e.get("soon") else f'<div class="date">{int(d)}<small>{mon[int(m)-1]} {y}</small></div>'
-            ev += f'<div class="event">{dt}<div><h3>{txt(g("title"))}</h3><p style="margin:0;color:var(--soft)">{txt(g("place"))} {("· " + txt(e["price"])) if e.get("price") else ""}</p></div><a class="btn" href="{html.escape(e["link"])}">{txt(g("btn") or t["d_reg"])}</a></div>'
+            ev += f'<div class="event">{dt}<div><h3>{txt(g("title"))}</h3><p style="margin:0;color:var(--soft)">{txt(g("place"))} {("· " + txt(g("price"))) if e.get("price") else ""}</p></div><a class="btn" href="{html.escape(e["link"])}">{txt(g("btn") or t["d_reg"])}</a></div>'
     else:
         ev = f'<div class="empty">{txt(t["d_empty"])}<div class="actions" style="justify-content:center"><a class="btn ghost" href="{tg()}">Telegram</a></div></div>'
     links = f'<a class="btn ghost" href="{CONFIG["dj_channel"] or tg()}">{txt(t["d_follow"])}</a>'
@@ -233,7 +233,7 @@ def privacy(l):
     body = f'<section class="band"><div class="wrap prose"><h1>{txt(t["p_title"])}</h1><div style="margin-top:24px">{paras}</div></div></section>'
     return page(l, "privacy/", t["p_title"], t["p_title"], body)
 
-# ---------- Событие: презентация альбома ----------
+# ---------- Событие: Coffee Rave ----------
 def _ev_date(l):
     if not EVENT["date"]:
         return E[l]["date_soon"]
@@ -251,21 +251,18 @@ def _amount(n): return f"{n:,}".replace(",", " ")
 def event_page(l):
     e, t = E[l], T[l]
     from urllib.parse import quote
-    maps = "https://www.google.com/maps/search/?api=1&query=" + quote(EVENT["map_query"])
-    embed = "https://www.google.com/maps?q=" + quote(EVENT["map_query"]) + "&output=embed"
+    addr = EVENT.get("address", "")
+    mq = EVENT.get("map_query") or addr
+    maps = (EVENT.get("map_link") or "https://www.google.com/maps/search/?api=1&query=" + quote(mq)) if addr else ""
     inc = "".join(f'<div class="card"><span class="num">{i+1}</span><h3>{txt(h)}</h3><p>{txt(p)}</p></div>' for i, (h, p) in enumerate(e["inc"]))
-    vdir = os.path.join(ROOT, "assets", "img", "venue")
-    photos = sorted(f for f in os.listdir(vdir) if f.lower().endswith((".jpg", ".jpeg", ".webp", ".png"))) if os.path.isdir(vdir) else []
-    if photos:
-        gal = "".join(f'<img src="%UP%assets/img/venue/{html.escape(f)}" alt="{html.escape(EVENT["venue"])}" loading="lazy">' for f in photos[:4])
-    else:
-        gal = "".join(f'<div class="slot">{txt(e["photo_slot"])} {i}</div>' for i in (1, 2, 3))
     guests = "".join(f'<option value="{n}">{n}</option>' for n in range(1, EVENT["max_guests"] + 1))
     facts = f"""<ul class="facts">
     <li><b>{txt(_ev_date(l))}</b><span>{txt(EVENT['time'])}</span></li>
-    <li><b>{txt(EVENT['venue'])}</b><span>{txt(EVENT['address'])}</span></li>
-    <li><b>{EVENT['price_usd']} USD</b><span>{txt(e['inc'][2][0])} · {txt(e['inc'][3][0])}</span></li>
+    <li><b>{txt(EVENT.get('venue') or e['area'])}</b><span>{txt(addr or e['area_note'])}</span></li>
+    <li><b>{txt(e['free'])}</b><span>{txt(e['free_note'])}</span></li>
   </ul>"""
+    map_btn = f'<a class="btn ghost" href="{maps}" target="_blank" rel="noopener">{txt(e["map_btn"])}</a>' if maps else ""
+    map_frame = f'<iframe class="map" src="https://www.google.com/maps?q={quote(mq)}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="map"></iframe>' if addr else ""
     video = ""
     if EVENT.get("video"):
         vid = html.escape(EVENT["video"])
@@ -273,12 +270,13 @@ def event_page(l):
   <span class="label">{txt(e['video_label'])}</span><h2>{txt(e['video_h2'])}</h2><p class="lead">{txt(e['video_p'])}</p>
   <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{vid}" title="{html.escape(e['video_h2'])}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 </div></section>"""
-    cfg = json.dumps({"ep": EVENT["booking_endpoint"], "lang": l, "err": e["f_error"], "sending": e["f_sending"]}, ensure_ascii=False)
+    cfg = json.dumps({"ep": EVENT["booking_endpoint"], "lang": l, "err": e["f_error"], "sending": e["f_sending"],
+                      "pre": EVENT["id_prefix"], "tg": CONFIG["telegram"]}, ensure_ascii=False)
     body = f"""<section class="band dj-hero ev-hero"><div class="wrap">
   <span class="label">{txt(e['label'])}</span><h1>{txt(e['h1'])}</h1>
   <p class="lead" style="margin-top:22px">{txt(e['lead'])}</p>
   {facts}
-  <div class="actions"><a class="btn" href="#book" data-book>{txt(e['book_btn'])}</a><a class="btn ghost" href="{maps}" target="_blank" rel="noopener">{txt(e['map_btn'])}</a></div>
+  <div class="actions"><a class="btn" href="#book" data-book>{txt(e['book_btn'])}</a>{map_btn}</div>
 </div></section>
 <section class="band"><div class="wrap">
   <span class="label">{txt(e['inc_label'])}</span><h2>{txt(e['inc_h2'])}</h2>
@@ -286,97 +284,60 @@ def event_page(l):
   <p class="lead inc-note">{txt(e['inc_note'])}</p>
 </div></section>
 {video}
-<section class="band mist"><div class="wrap prose">
-  <span class="label">{txt(e['guest_label'])}</span><h2>{txt(e['guest_h2'])}</h2>
-  <p class="lead">{txt(e['guest_p'])}</p>
-  <div class="actions"><a class="btn ghost" href="https://instagram.com/{EVENT['guest_instagram']}" target="_blank" rel="noopener">Instagram @{html.escape(EVENT['guest_instagram'])}</a></div>
-</div></section>
 <section class="band"><div class="wrap">
   <span class="label">{txt(e['venue_label'])}</span><h2>{txt(e['venue_h2'])}</h2>
-  <p class="lead">{txt(e['venue_p'])} {txt(EVENT['address'])}.</p>
-  <div class="gallery">{gal}</div>
-  <iframe class="map" src="{embed}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="{html.escape(EVENT['venue'])}"></iframe>
+  <p class="lead">{txt(e['venue_p'])} {txt(addr)}.</p>
+  {map_frame}
 </div></section>
 <section class="band cream" id="price"><div class="wrap split">
-  <div><span class="label">{txt(e['price_label'])}</span><h2>{txt(e['price_h2'])}</h2><p>{txt(e['price_p'])}</p></div>
-  <div><p class="lead">{txt(e['form_p'])}</p><div class="actions"><a class="btn" href="#book" data-book>{txt(e['book_btn'])}</a></div></div>
+  <div><span class="label">{txt(e['reg_label'])}</span><h2>{txt(e['reg_h2'])}</h2></div>
+  <div><p class="lead">{txt(e['reg_p'])}</p><div class="actions"><a class="btn" href="#book" data-book>{txt(e['book_btn'])}</a></div></div>
 </div></section>
 <dialog class="modal" id="book" aria-labelledby="book-h">
   <form class="form" id="bookform" novalidate>
     <button class="x" type="button" aria-label="{html.escape(e['close'])}" data-close>×</button>
-    <span class="label">{txt(e['form_label'])} · {EVENT['price_usd']} USD</span>
+    <span class="label">{txt(e['form_label'])} · {txt(e['free'])}</span>
     <h3 id="book-h">{txt(e['form_h2'])}</h3>
-    <p class="note">{txt(_ev_date(l))}, {txt(EVENT['time'])} · {txt(EVENT['venue'])}</p>
+    <p class="note">{txt(_ev_date(l))}, {txt(EVENT['time'])} · {txt(EVENT.get('venue') or e['area'])}, {txt(addr)}</p>
     <label>{txt(e['f_name'])}<input name="name" required autocomplete="name" maxlength="120"></label>
     <label>{txt(e['f_tg'])}<input name="telegram" required maxlength="60" placeholder="@username" pattern="@?[A-Za-z0-9_]{{4,32}}"></label>
-    <label>{txt(e['f_phone'])}<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
     <label>{txt(e['f_guests'])}<select name="guests">{guests}</select></label>
     <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-    <label class="check"><input type="checkbox" name="consent" value="yes" required><span>{txt(e['f_consent'])} <a href="%HOME%privacy/" target="_blank">{txt(e['f_policy'])}</a></span></label>
+    <label class="check"><input type="checkbox" name="consent" value="yes" required><span>{txt(e['f_consent'])} <a href="%HOME%privacy/" target="_blank">{txt(e['f_policy'])}</a> {txt(e['f_consent2'])}</span></label>
     <button class="btn" type="submit">{txt(e['f_submit'])}</button>
     <p class="form-msg" role="alert" hidden></p>
   </form>
+  <div class="form ok" id="bookok" hidden>
+    <button class="x" type="button" aria-label="{html.escape(e['close'])}" data-close>×</button>
+    <span class="label">{txt(e['form_label'])}</span>
+    <h3>{txt(e['ok_h'])}</h3>
+    <p>{txt(e['ok_p'])}</p>
+    <p class="note">{txt(e['ok_num'])}: <b id="okid"></b></p>
+    <a class="btn ghost" href="{tg()}" target="_blank" rel="noopener">{txt(e['ok_tg'])}</a>
+  </div>
 </dialog>
 <script>
-{{const C={cfg},dlg=document.getElementById('book'),f=document.getElementById('bookform'),m=f.querySelector('.form-msg'),b=f.querySelector('button[type=submit]');
-const open=ev=>{{if(ev)ev.preventDefault();if(dlg.showModal){{dlg.showModal()}}else{{dlg.setAttribute('open','')}};f.querySelector('input[name=name]').focus()}};
+{{const C={cfg},dlg=document.getElementById('book'),f=document.getElementById('bookform'),ok=document.getElementById('bookok'),m=f.querySelector('.form-msg'),b=f.querySelector('button[type=submit]');
+const open=ev=>{{if(ev)ev.preventDefault();if(dlg.showModal){{dlg.showModal()}}else{{dlg.setAttribute('open','')}};if(!f.hidden)f.querySelector('input[name=name]').focus()}};
 document.querySelectorAll('[data-book]').forEach(a=>a.addEventListener('click',open));
-dlg.querySelector('[data-close]').addEventListener('click',()=>dlg.close());
+dlg.querySelectorAll('[data-close]').forEach(x=>x.addEventListener('click',()=>dlg.close()));
 dlg.addEventListener('click',ev=>{{if(ev.target===dlg)dlg.close()}});
 if(location.hash==='#book')open();
 f.addEventListener('submit',async ev=>{{ev.preventDefault();m.hidden=true;
  if(!f.checkValidity()){{f.reportValidity();return}}
  const d=new FormData(f);if(d.get('website'))return;
- const id='AL'+Date.now().toString(36).slice(-4).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();
- d.delete('website');d.set('id',id);d.set('lang',C.lang);d.set('telegram','@'+String(d.get('telegram')).replace(/^@/,''));
+ const id=C.pre+Date.now().toString(36).slice(-4).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();
+ d.delete('website');d.set('id',id);d.set('lang',C.lang);d.set('event','Coffee Rave');d.set('free','yes');d.set('telegram','@'+String(d.get('telegram')).replace(/^@/,''));
  const txt=b.textContent;b.disabled=true;b.textContent=C.sending;
  try{{if(C.ep){{await fetch(C.ep,{{method:'POST',mode:'no-cors',body:new URLSearchParams(d)}})}}else{{console.warn('booking_endpoint не задан: заявка не сохранена')}}
-  location.href='pay/?id='+id+'&g='+d.get('guests');
+  document.getElementById('okid').textContent=id;f.hidden=true;ok.hidden=false;
  }}catch(err){{m.textContent=C.err;m.hidden=false;b.disabled=false;b.textContent=txt}}
 }});}}
 </script>"""
     return page(l, EVENT["slug"], e["title"], e["desc"], body)
 
-def pay_page(l):
-    e = E[l]
-    cards = ""
-    for p in EVENT["pay"]:
-        cards += f"""<div class="card accent pay" data-amount="{p['amount']}" data-cur="{p['cur']}">
-    <h3>{txt(_ml(p['name'], l))}</h3>
-    <p class="sum"><span class="total">{_amount(p['amount'])}</span> {p['cur']}</p>
-    <p class="req"><small>{txt(_ml(p['field'], l))}</small><code>{html.escape(p['value'])}</code>
-    <button class="btn ghost copy" type="button" data-copy="{html.escape(p['value'])}">{txt(e['copy'])}</button></p>
-  </div>"""
-    cfg = json.dumps({"tg": CONFIG["telegram"], "msg": e["paid_msg"], "copied": e["copied"], "copy": e["copy"]}, ensure_ascii=False)
-    body = f"""<section class="band dj-hero"><div class="wrap">
-  <span class="label">{txt(e['pay_label'])}</span><h1>{txt(e['pay_h1'])}</h1>
-  <p class="lead" style="margin-top:22px">{txt(e['pay_lead'])}</p>
-  <ul class="facts">
-    <li><b id="bid">—</b><span>{txt(e['pay_num'])}</span></li>
-    <li><b id="bg">1</b><span>{txt(e['pay_guests'])}</span></li>
-    <li><b>{txt(_ev_date(l))}</b><span>{txt(EVENT['venue'])} · {txt(EVENT['time'])}</span></li>
-  </ul>
-</div></section>
-<section class="band"><div class="wrap">
-  <span class="label">{txt(e['pay_total'])}</span>
-  <div class="grid g3" style="margin-top:18px">{cards}</div>
-  <div class="paid">
-    <p>{txt(e['paid_note'])}</p>
-    <a class="btn" id="paid" href="{tg()}" target="_blank" rel="noopener">{txt(e['paid_btn'])}</a>
-  </div>
-  <p style="color:var(--soft)"><a href="%HOME%{EVENT['slug']}">{txt(e['back'])}</a></p>
-</div></section>
-<script>
-{{const C={cfg},q=new URLSearchParams(location.search),id=(q.get('id')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,40),g=Math.max(1,Math.min(20,parseInt(q.get('g'))||1));
-if(id){{document.getElementById('bid').textContent=id;document.getElementById('paid').href='https://t.me/'+C.tg+'?text='+encodeURIComponent(C.msg+id)}}
-document.getElementById('bg').textContent=g;
-document.querySelectorAll('.pay').forEach(c=>{{c.querySelector('.total').textContent=(+c.dataset.amount*g).toLocaleString('ru-RU')}});
-document.querySelectorAll('.copy').forEach(x=>x.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(x.dataset.copy);x.textContent=C.copied;setTimeout(()=>x.textContent=C.copy,1600)}}catch(e){{}}}}));}}
-</script>"""
-    return page(l, EVENT["slug"] + "pay/", e["pay_title"], e["pay_title"], body, noindex=True)
-
 BUILDERS = {"": home, "consultations/": consult, "about/": about, "dj/": dj, "contacts/": contacts, "privacy/": privacy,
-            EVENT["slug"]: event_page, EVENT["slug"] + "pay/": pay_page}
+            EVENT["slug"]: event_page}
 
 def main():
     n = 0

@@ -174,3 +174,6 @@ footer .small{grid-column:1/-1;font-size:13px;border-top:1px solid var(--line);p
 .modal[open]{animation:pop .25s ease-out}
 @keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .inc-note{margin:32px auto 0;max-width:68ch;text-align:center;color:var(--merlo)}
+.modal [hidden]{display:none}
+.modal .ok h3{margin:0}
+.modal .ok p{margin:0}
