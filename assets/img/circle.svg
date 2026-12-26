@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Круг женской силы">
   <g fill="none" stroke-width="14" stroke-linecap="butt">
-    <path d="M100 22 A78 78 0 0 1 178 100" stroke="#3D0710"/>
-    <path d="M178 100 A78 78 0 0 1 100 178" stroke="#4F6E8A"/>
-    <path d="M100 178 A78 78 0 0 1 22 100" stroke="#E8DFCC"/>
-    <path d="M22 100 A78 78 0 0 1 100 22" stroke="#2F1628"/>
+    <path d="M100 22 A78 78 0 0 1 178 100" stroke="#501B36"/>
+    <path d="M178 100 A78 78 0 0 1 100 178" stroke="#779BC4"/>
+    <path d="M100 178 A78 78 0 0 1 22 100" stroke="#F6DAE3"/>
+    <path d="M22 100 A78 78 0 0 1 100 22" stroke="#A64472"/>
   </g>
-  <circle cx="100" cy="100" r="88" fill="none" stroke="#C9A86A" stroke-width="1.5"/>
-  <circle cx="100" cy="100" r="68" fill="none" stroke="#C9A86A" stroke-width="1"/>
-  <g fill="#C9A86A"><circle cx="100" cy="22" r="3.5"/><circle cx="178" cy="100" r="3.5"/><circle cx="100" cy="178" r="3.5"/><circle cx="22" cy="100" r="3.5"/></g>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#B9CFE8" stroke-width="1.5"/>
+  <circle cx="100" cy="100" r="68" fill="none" stroke="#B9CFE8" stroke-width="1"/>
+  <g fill="#B9CFE8"><circle cx="100" cy="22" r="3.5"/><circle cx="178" cy="100" r="3.5"/><circle cx="100" cy="178" r="3.5"/><circle cx="22" cy="100" r="3.5"/></g>
 </svg>
