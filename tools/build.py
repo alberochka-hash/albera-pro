@@ -89,7 +89,7 @@ b.addEventListener('click',()=>{{const o=n.classList.toggle('open');b.setAttribu
 """
 
 def cta(t):
-    return f"""<section class="band cream cta"><div class="wrap">
+    return f"""<section class="band velvet cta"><div class="wrap">
   <img src="%UP%assets/img/circle.svg" alt="">
   <h2>{txt(t['cta_h2'])}</h2><p class="lead">{txt(t['cta_p'])}</p>
   <div class="actions"><a class="btn" href="{tg()}">{txt(t['cta_btn'])}</a></div>
@@ -114,7 +114,7 @@ def home(l):
   <span class="label">{txt(t['with_label'])}</span><h2>{txt(t['with_h2'])}</h2>
   <div class="grid g4" style="margin-top:28px">{withc}</div>
 </div></section>
-<section class="band mist"><div class="wrap split">
+<section class="band ribbon"><div class="wrap split">
   <div><span class="label">{txt(t['how_label'])}</span><h2>{txt(t['how_h2'])}</h2>{''.join(f'<p>{txt(p)}</p>' for p in t['how_p'])}</div>
   <blockquote class="quote">{txt(t['how_quote'])}</blockquote>
 </div></section>
@@ -123,13 +123,13 @@ def home(l):
   <div><span class="label">{txt(t['about_label'])}</span><h2>{txt(t['about_h2'])}</h2><p class="lead">{txt(t['about_short'])}</p>
   <div class="actions"><a class="btn ghost" href="%HOME%about/">{txt(t['about_more'])}</a></div></div>
 </div></section>
-<section class="band cream"><div class="wrap">
+<section class="band petal"><div class="wrap">
   <span class="label">{txt(t['fmt_label'])}</span><h2>{txt(t['fmt_h2'])}</h2>
   <div class="grid g2" style="margin-top:28px">{fmt}</div>
   <p style="margin-top:22px;color:var(--soft)">{txt(t['fmt_note'])}</p>
   <div class="actions"><a class="btn" href="%HOME%contacts/">{txt(t['hero_btn'])}</a></div>
 </div></section>
-<section class="band dj-hero"><div class="wrap split">
+<section class="band velvet"><div class="wrap split">
   <div><span class="label">{txt(t['faces_label'])}</span><h2>{txt(t['faces_h2'])}</h2><p>{txt(t['faces_p'])}</p></div>
   <div><a class="btn ghost" href="%HOME%dj/">{txt(t['faces_btn'])}</a></div>
 </div></section>
@@ -152,7 +152,7 @@ def consult(l):
   <div><span class="label">{txt(t['c_for_label'])}</span><h2>{txt(t['c_for_h2'])}</h2></div>
   <ul style="margin:0;padding-left:1.1em;display:grid;gap:10px">{forl}</ul>
 </div></section>
-<section class="band mist"><div class="wrap split" style="align-items:start">
+<section class="band ribbon"><div class="wrap split" style="align-items:start">
   <div><span class="label">{txt(t['c_steps_label'])}</span><h2>{txt(t['c_steps_h2'])}</h2></div>
   <ol class="steps">{steps}</ol>
 </div></section>
@@ -160,7 +160,7 @@ def consult(l):
   <div><span class="label">{txt(t['c_price_label'])}</span><h2>{txt(t['c_price_h2'])}</h2><p style="color:var(--soft)">{txt(t['fmt_note'])}</p></div>
   <div>{prices}<p style="margin-top:18px;color:var(--soft)">{txt(t['c_rules'])}</p></div>
 </div></section>
-<section class="band cream"><div class="wrap" style="max-width:900px">
+<section class="band petal"><div class="wrap" style="max-width:900px">
   <h2>{txt(t['c_ethics_h2'])}</h2><p class="lead">{txt(t['c_ethics'])}</p>
 </div></section>
 <section class="band"><div class="wrap" style="max-width:900px"><h2>{txt(t['faq_h2'])}</h2>{''.join(f'<details><summary>{txt(q)}</summary><p>{txt(a)}</p></details>' for q, a in t['faq'])}</div></section>
@@ -176,11 +176,11 @@ def about(l):
   <div class="hero-photo"><picture><source srcset="%UP%assets/img/portrait.webp" type="image/webp"><img src="%UP%assets/img/portrait.png" width="924" height="908" alt="Albera Rogova"></picture></div>
 </div></section>
 <section class="band"><div class="wrap prose"><h2>{txt(t['a_story_h2'])}</h2><p>{txt(t['a_story'])}</p></div></section>
-<section class="band mist"><div class="wrap split" style="align-items:start"><h2>{txt(t['a_edu_h2'])}</h2><div>{edu}</div></div></section>
+<section class="band ribbon"><div class="wrap split" style="align-items:start"><h2>{txt(t['a_edu_h2'])}</h2><div>{edu}</div></div></section>
 <section class="band"><div class="wrap split">
   <div><h2>{txt(t['a_values_h2'])}</h2><div class="values">{vals}</div></div><p class="lead">{txt(t['a_values_p'])}</p>
 </div></section>
-<section class="band cream"><div class="wrap split">
+<section class="band petal"><div class="wrap split">
   <div><h2>{txt(t['a_more_h2'])}</h2><p>{txt(t['a_more'])}</p></div>
   <div><a class="btn ghost" href="%HOME%dj/">DJ Albera</a></div>
 </div></section>
@@ -208,12 +208,12 @@ def dj(l):
         ev = f'<div class="empty">{txt(t["d_empty"])}<div class="actions" style="justify-content:center"><a class="btn ghost" href="{tg()}">Telegram</a></div></div>'
     links = f'<a class="btn ghost" href="{CONFIG["dj_channel"] or tg()}">{txt(t["d_follow"])}</a>'
     if CONFIG["mixcloud"]: links = f'<a class="btn" href="{CONFIG["mixcloud"]}">{txt(t["d_mix"])}</a>' + links
-    body = f"""<section class="band dj-hero"><div class="wrap">
+    body = f"""<section class="band velvet"><div class="wrap">
   <span class="label">DJ</span><h1>{txt(t['d_h1'])}</h1><p class="lead" style="margin-top:22px">{txt(t['d_lead'])}</p>
   <div class="actions">{links}</div>
 </div></section>
 <section class="band"><div class="wrap"><h2>{txt(t['d_events_h2'])}</h2>{ev}</div></section>
-<section class="band mist"><div class="wrap prose"><h2>{txt(t['d_about_h2'])}</h2><p>{txt(t['d_about'])}</p></div></section>"""
+<section class="band ribbon"><div class="wrap prose"><h2>{txt(t['d_about_h2'])}</h2><p>{txt(t['d_about'])}</p></div></section>"""
     return page(l, "dj/", t["d_title"], t["d_desc"], body)
 
 def contacts(l):
@@ -266,19 +266,19 @@ def event_page(l):
     video = ""
     if EVENT.get("video_file"):
         vf = html.escape(EVENT["video_file"]); poster = vf.rsplit(".", 1)[0] + ".jpg"
-        video = f"""<section class="band cream"><div class="wrap">
+        video = f"""<section class="band petal"><div class="wrap">
   <span class="label">{txt(e['video_label'])}</span><h2>{txt(e['video_h2'])}</h2><p class="lead">{txt(e['video_p'])}</p>
   <div class="video"><video src="%UP%{vf}" poster="%UP%{poster}" controls playsinline preload="metadata"></video></div>
 </div></section>"""
     elif EVENT.get("video"):
         vid = html.escape(EVENT["video"])
-        video = f"""<section class="band cream"><div class="wrap">
+        video = f"""<section class="band petal"><div class="wrap">
   <span class="label">{txt(e['video_label'])}</span><h2>{txt(e['video_h2'])}</h2><p class="lead">{txt(e['video_p'])}</p>
   <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{vid}" title="{html.escape(e['video_h2'])}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 </div></section>"""
     cfg = json.dumps({"ep": EVENT["booking_endpoint"], "lang": l, "err": e["f_error"], "sending": e["f_sending"],
                       "pre": EVENT["id_prefix"], "tg": CONFIG["telegram"]}, ensure_ascii=False)
-    body = f"""<section class="band dj-hero ev-hero"><div class="wrap">
+    body = f"""<section class="band velvet"><div class="wrap">
   <span class="label">{txt(e['label'])}</span><h1>{txt(e['h1'])}</h1>
   <p class="lead" style="margin-top:22px">{txt(e['lead'])}</p>
   {facts}
@@ -295,7 +295,7 @@ def event_page(l):
   <p class="lead">{txt(e['venue_p'])} {txt(addr)}.</p>
   {map_frame}
 </div></section>
-<section class="band cream" id="price"><div class="wrap split">
+<section class="band petal" id="price"><div class="wrap split">
   <div><span class="label">{txt(e['reg_label'])}</span><h2>{txt(e['reg_h2'])}</h2></div>
   <div><p class="lead">{txt(e['reg_p'])}</p><div class="actions"><a class="btn" href="#book" data-book>{txt(e['book_btn'])}</a></div></div>
 </div></section>
